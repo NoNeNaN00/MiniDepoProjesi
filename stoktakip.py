@@ -15,7 +15,7 @@ while True:
                 print(f"\n\n{sayi}. Ürün\n-Ürün Kodu: {urun_kodu}\n-Ürün Adı: {urun_icerigi["ad"]}\n-Stok Adeti: {urun_icerigi["stok"]}\n-Fiyat: {urun_icerigi["fiyat"]}")
                 sayi += 1
     elif (girdi == "2"):
-        urun_ekleme_girdisi = input("Yeni Ürünün Kodu: ").upper()
+        urun_ekleme_girdisi = input("Yeni Ürünün Kodu: ").upper().replace(" ","")
         for i in depo:
             if (i == urun_ekleme_girdisi):
                 print("Bu Ürün Zaten Mevcut!")
@@ -34,7 +34,7 @@ while True:
             continue
         depo[urun_ekleme_girdisi] = {"ad":urun_adi_girdisi,"stok":urun_stok_girdisi,"fiyat":urun_fiyat_girdisi}
     elif (girdi == "3"):
-        stok_guncelleme_girdisi = input("Stoğu Güncellenecek Ürünün Kodunu Giriniz: ")
+        stok_guncelleme_girdisi = input("Stoğu Güncellenecek Ürünün Kodunu Giriniz: ").upper().replace(" ","")
         for i in depo:
             if (i == stok_guncelleme_girdisi):
                 urun_mevcudiyet_kontrol = True
@@ -45,7 +45,7 @@ while True:
             print("Bu Ürün Bulunmamaktadır!")
             continue
         try:
-            stok_degisimi = int(input(f"Şu Anki Mevcut Stok: {depo[stok_guncelleme_girdisi]["stok"]}\nStok Değişimini Belirtiniz (Azaladı ise başına '-' koyarak belirtiniz):"))
+            stok_degisimi = int(input(f"Şu Anki Mevcut Stok: {depo[stok_guncelleme_girdisi]["stok"]}\nStok Değişimini Belirtiniz (Azaladı ise başına '-' koyarak belirtiniz):").replace(" ",""))
         except:
             print("Bu Girdi Türü Sayı Olmak Zorunda!")
         depo[stok_guncelleme_girdisi]["stok"] += stok_degisimi
@@ -53,7 +53,18 @@ while True:
             depo[stok_guncelleme_girdisi]["stok"] = 0
         print(f"Ürünün Yeni Stok Adedi: {depo[stok_guncelleme_girdisi]["stok"]}")
     elif (girdi == "4"):
-        None
+        sildi_girdisi = input("Silinecek Ürünün Kodunu Giriniz: ").upper().replace(" ","")
+        for i in depo:
+            if (i == sildi_girdisi):
+                urun_mevcudiyet_kontrol = True
+                break
+            else:
+                urun_mevcudiyet_kontrol = False
+        if (urun_mevcudiyet_kontrol == False):
+            print("Bu Ürün Bulunamamaktadır!")
+            continue
+        del depo[sildi_girdisi]
+        print("Ürün Başarılı Bir Şekilde Silindi!")
     elif (girdi == "5"):
         None
     else:
