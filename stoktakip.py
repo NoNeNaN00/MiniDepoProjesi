@@ -66,6 +66,7 @@ while True:
         del depo[sildi_girdisi]
         print("Ürün Başarılı Bir Şekilde Silindi!")
     elif (girdi == "5"):
-        None
+        print("İyi Günler\nÇıkış Yapılıyor...")
+        break
     else:
         print("Lütfen geçerli bir işlem giriniz!")
